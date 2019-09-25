@@ -62,7 +62,7 @@ rpmbuild --rebuild mariadb-connector-odbc-3.1.3-1.fc32.src.rpm
 rpm -ivh /root/rpmbuild/RPMS/x86_64/mariadb-connector-odbc-3.1.3-1.el8.x86_64.rpm
 ```
 
-##TODO
+## TODO
 * compile sox
 * Compile asterisk
 * Compile dahdi optionally
