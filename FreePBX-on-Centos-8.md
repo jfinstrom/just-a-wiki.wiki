@@ -64,3 +64,6 @@ rpm -ivh /root/rpmbuild/RPMS/x86_64/mariadb-connector-odbc-3.1.3-1.el8.x86_64.rp
 
 ##TODO
 * compile sox
+* Compile asterisk
+* Compile dahdi optionally
+* Actually install FreePBX
