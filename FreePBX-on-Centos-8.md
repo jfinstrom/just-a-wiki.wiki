@@ -54,6 +54,8 @@ yum -y install mariadb-server \
                jansson-devel
      
 ```
+## Install SOX
+ See: [HERE](https://github.com/jfinstrom/just-a-wiki/wiki/Compiling-Sox-on-Centos-8)
 ## Compiling Asterisk
 ```
 cd /usr/src
@@ -75,6 +77,5 @@ make install
 ```
 
 ## TODO
-* compile sox
 * Compile dahdi optionally
 * Actually install FreePBX
