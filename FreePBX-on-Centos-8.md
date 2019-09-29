@@ -63,7 +63,8 @@ tar -xzvf asterisk-16-current.tar.gz
 Run ls -al you should see a folder like asterisk-16.x.x. In my case it is asterisk-16.5.1 **Update the next command appropriately**
 ```
 cd asterisk-16.5.1
-./configure
+./contrib/scripts/install_prereq install
+./configure --with-pjproject-bundled
 make menuselect
 ```
 In menu select under apps select app_macro, save and exit
