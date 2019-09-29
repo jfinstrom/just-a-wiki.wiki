@@ -16,6 +16,8 @@ reboot
 ```
 ## Lets yum install a bunch of stuff
 ```
+yum install https://dl.fedoraproject.org/pub/epel/epel-release-latest-8.noarch.rpm
+dnf config-manager --set-enabled PowerTools
 yum -y groupinstall core base "Development Tools"
 ```
 ```
@@ -47,23 +49,31 @@ yum -y install mariadb-server \
                net-tools \
                gnutls-devel \
                php-pear \
-               unixODBC \
-               unixOBDC-devel \
-               openssl-devel \
-               cmake \
-               mariadb-connector-c-devel
-               
+               mariadb-connector-odbc \
+               libedit-devel \
+               jansson-devel
+     
 ```
-## cant yum install lets compile...
-### OBDC connector
+## Compiling Asterisk
 ```
-wget https://download.fedoraproject.org/pub/fedora/linux/development/rawhide/Everything/source/tree/Packages/m/mariadb-connector-odbc-3.1.3-1.fc32.src.rpm
-rpmbuild --rebuild mariadb-connector-odbc-3.1.3-1.fc32.src.rpm
-rpm -ivh /root/rpmbuild/RPMS/x86_64/mariadb-connector-odbc-3.1.3-1.el8.x86_64.rpm
+cd /usr/src
+wget http://downloads.asterisk.org/pub/telephony/asterisk/asterisk-16-current.tar.gz
+tar -xzvf asterisk-16-current.tar.gz
+```
+Run ls -al you should see a folder like asterisk-16.x.x. In my case it is asterisk-16.5.1 **Update the next command appropriately**
+```
+cd asterisk-16.5.1
+./configure
+make menuselect
+```
+In menu select under apps select app_macro, save and exit
+
+```
+make
+make install
 ```
 
 ## TODO
 * compile sox
-* Compile asterisk
 * Compile dahdi optionally
 * Actually install FreePBX
