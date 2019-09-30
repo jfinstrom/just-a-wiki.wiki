@@ -118,11 +118,11 @@ systemctl start httpd.service
 ### Actually now FreePBX
 ```
 cd /usr/src
-wget http://mirror.freepbx.org/modules/packages/freepbx/freepbx-15.0-latest.tgz
-tar -xzvf freepbx-15.0-latest.tgz
-cd freepbx
+git clone https://git.freepbx.org/scm/freepbx/framework.git
+cd framework
+git checkout release/15.0
 rm -rf ./upgrades/1.*
-rm -rf ./upgrades/2.*
+rm -rf ./upgrades/2.x
 ./start_asterisk start
 ./install -n
 ```
