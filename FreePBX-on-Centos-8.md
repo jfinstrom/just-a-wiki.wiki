@@ -51,8 +51,13 @@ yum -y install mariadb-server \
                php-pear \
                mariadb-connector-odbc \
                libedit-devel \
-               jansson-devel
+               jansson-devel \
+               php-json
      
+```
+## Add our user, don't run asterisk or apache as root
+```
+adduser asterisk --shell=/bin/false
 ```
 ## Install SOX
  See: [HERE](https://github.com/jfinstrom/just-a-wiki/wiki/Compiling-Sox-on-Centos-8)
@@ -74,8 +79,54 @@ In menu select under apps select app_macro, save and exit
 ```
 make
 make install
+make basic-pbx
+chkconfig --del asterisk
+wget https://gist.githubusercontent.com/jfinstrom/8e81ad0eb2a9f9b286165d80e23b8adb/raw/a56fbe3fe543e62116190f7d8f26fce6d8f9fcb7/asterisk.conf -O /etc/asterisk/asterisk.conf
+```
+### Permission All the things
+```
+chown asterisk. /var/run/asterisk
+chown -R asterisk. /etc/asterisk
+chown -R asterisk. /var/{lib,log,spool}/asterisk
+chown -R asterisk. /var/www/
+```
+
+## FreePBX Time
+### Install node
+```
+yum -y install nodejs
+```
+### Enable and start MariaDB
+```
+systemctl enable mariadb.service
+systemctl start mariadb
+```
+### Set some sane defaults for mariaDB
+note press enter for root password and do not set one. choose defaults for everything else
+```
+mysql_secure_installation
+```
+### Conf updates
+echo "upload_max_filesize = 120M" > /etc/php.d/99-freepbx.ini
+sed -i 's/^\(User\|Group\).*/\1 asterisk/' /etc/httpd/conf/httpd.conf
+sed -i 's/AllowOverride None/AllowOverride All/' /etc/httpd/conf/httpd.conf
+### Enable and Start Apache
+```
+systemctl enable httpd.service
+systemctl start httpd.service
+```
+### Actually now FreePBX
+```
+cd /usr/src
+wget http://mirror.freepbx.org/modules/packages/freepbx/freepbx-15.0-latest.tgz
+tar -xzvf freepbx-15.0-latest.tgz
+cd freepbx
+rm -rf ./upgrades/1.*
+rm -rf ./upgrades/2.*
+./start_asterisk start
+./install -n
 ```
 
 ## TODO
 * Compile dahdi optionally
-* Actually install FreePBX
+
