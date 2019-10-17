@@ -71,7 +71,7 @@ Run ls -al you should see a folder like asterisk-16.x.x. In my case it is asteri
 ```
 cd asterisk-16.5.1
 ./contrib/scripts/install_prereq install
-./configure --with-pjproject-bundled
+./configure
 make menuselect
 ```
 In menu select under apps select app_macro, save and exit
